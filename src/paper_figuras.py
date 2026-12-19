@@ -1,4 +1,4 @@
-import os
+﻿import os
 import sys
 
 # Asegurar acceso a src/ desde la raíz del proyecto
@@ -191,13 +191,13 @@ def extraer_atencion_basal_vs_brote(model, test_loader, edge_index, metadata, de
         u, v = int(edge_src[idx]), int(edge_dst[idx])
         if u == v:
             continue
-        p_o = catalog[u].get("provincia", f"P_{u}") if u < len(catalog) else f"P_{u}"
+        p_o = (catalog[u].get("provincia", f"P_{u}") if u < len(catalog) else f"P_{u}").replace("\ufffd", "Ñ")
         d_o = catalog[u].get("departamento", "") if u < len(catalog) else ""
-        p_d = catalog[v].get("provincia", f"P_{v}") if v < len(catalog) else f"P_{v}"
+        p_d = (catalog[v].get("provincia", f"P_{v}") if v < len(catalog) else f"P_{v}").replace("\ufffd", "Ñ")
         d_d = catalog[v].get("departamento", "") if v < len(catalog) else ""
         rows.append({
             "u": u, "v": v,
-            "corredor": f"{p_o} ({d_o[:3]}) ↔ {p_d} ({d_d[:3]})",
+            "corredor": f"{p_o} ({d_o.replace("LA ", "L.")[:3]}) ↔ {p_d} ({d_d.replace("LA ", "L.")[:3]})",
             "provincia_origen": f"{p_o} ({d_o})",
             "provincia_destino": f"{p_d} ({d_d})",
             "alpha_basal": float(alpha_basal[idx]),
@@ -235,13 +235,13 @@ def generar_fig_contraste_gat(df_edges, out_path):
     ax.set_yticks(y_pos)
     ax.set_yticklabels(etiquetas, fontsize=8.5)
     ax.set_xlabel(r"Peso Medio de Atención Espacial GAT ($\bar{\alpha}_{ij}$)", fontsize=10, fontweight="bold")
-    ax.set_title("Reconfiguración Dinámica de Corredores GAT: Estado Basal vs. Brote Epidémico",
-                 fontsize=11, fontweight="bold", pad=12)
+    ax.set_title("Reconfiguración Dinámica de Corredores GAT:\\nEstado Basal vs. Brote Epidémico",
+                 fontsize=9.8, fontweight="bold", pad=10)
     ax.grid(axis="x", linestyle="--", alpha=0.4)
     ax.legend(loc="lower right", frameon=True, fontsize=8.5)
 
     plt.tight_layout()
-    plt.savefig(out_path, dpi=300)
+    plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close()
     print(f"[OK] Nueva figura de contraste GAT guardada en: {out_path}")
 
@@ -251,7 +251,7 @@ def generar_fig_macrorregiones_topologia(df_edges, graph_data, metadata, out_pat
     edge_index = graph_data["edge_index"].cpu().numpy()
     num_nodes = graph_data["num_nodes"]
     catalog = metadata.get("provinces_catalog", [])
-    ubigeos = [c.get("ubigeo", "0000") for c in catalog]
+    ubigeos = metadata["ubigeos"]
     macro_map = get_province_macroregions(ubigeos)
 
     G = nx.Graph()
@@ -310,7 +310,7 @@ def generar_fig_macrorregiones_topologia(df_edges, graph_data, metadata, out_pat
     axes[1].legend(frameon=True, fontsize=8.5)
 
     plt.tight_layout()
-    plt.savefig(out_path, dpi=300)
+    plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close()
     print(f"[OK] Nueva figura macrorregional guardada en: {out_path}")
 
@@ -405,3 +405,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+

@@ -82,8 +82,20 @@ def build_graph():
             gdf_dist["ubigeo_prov"] = raw_vals.str.zfill(4)
 
     print("[GRAFO 2/3] Disolviendo polígonos a nivel provincial (196 nodos)...")
+
+# Armonización territorial: Putumayo (1608, Ley 30186) creado desde Maynas (1601)
+    if "1608" in valid_set and "1608" not in set(gdf_dist["ubigeo_prov"]):
+        if "IDDIST" in gdf_dist.columns:
+            mask_put = gdf_dist["IDDIST"].astype(str).str.strip().isin(["160109", "160114"])
+            gdf_dist.loc[mask_put, "ubigeo_prov"] = "1608"
+            print(f" -> Putumayo (1608) armonizado desde Maynas ({int(mask_put.sum())} distritos).")
+    
     gdf_prov = gdf_dist.dissolve(by="ubigeo_prov").reset_index()
     gdf_prov = gdf_prov[gdf_prov["ubigeo_prov"].isin(valid_set)].copy()
+
+    missing_ub = sorted(valid_set - set(gdf_prov["ubigeo_prov"]))
+    if missing_ub:
+        raise RuntimeError(f"Faltan provincias en el GeoJSON: {missing_ub}")
 
     # Mapeo de índices
     gdf_prov["node_idx"] = gdf_prov["ubigeo_prov"].map(ubigeo_to_idx)
@@ -123,6 +135,7 @@ def build_graph():
                 edges_dst.extend([int(j), i])
                 adj_set.add((i, int(j)))
                 adj_set.add((int(j), i))
+            print(f" [AVISO] Nodo sin frontera Queen: {valid_ubigeos[i]}")
 
     # Auto-bucles (self-loops) para asegurar la persistencia temporal local
     for i in range(N):

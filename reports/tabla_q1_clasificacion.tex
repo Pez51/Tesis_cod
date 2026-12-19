@@ -1,0 +1,29 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\caption{Multi-seed outbreak detection ($\pm 1$ week), Brier calibration, and operational alert rate on the blind test set (5 seeds, mean $\pm$ SD)}
+\label{tab:resultados_clasificacion}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.28\textwidth}ccccc}
+\toprule
+\textbf{Model / Variant} & \textbf{Precision (\%)} & \textbf{Recall (\%)} & \textbf{$F_1$-Outbreak} & \textbf{Brier Score} & \textbf{Alert Rate (\%)} \\
+\midrule
+Persistence (Naive) & $81.36 \pm 0.00$ & $96.32 \pm 0.00$ & $0.8821 \pm 0.0000$ & $0.0681 \pm 0.0000$ & $11.48 \pm 0.00$ \\
+Seasonal-AR(4) & $75.15 \pm 0.00$ & $81.00 \pm 0.00$ & $0.7797 \pm 0.0000$ & $0.0634 \pm 0.0000$ & $10.10 \pm 0.00$ \\
+Random Forest & $80.88 \pm 0.85$ & $82.85 \pm 0.93$ & $0.8184 \pm 0.0041$ & $0.0598 \pm 0.0005$ & $10.12 \pm 0.32$ \\
+XGBoost & $81.47 \pm 0.99$ & $81.96 \pm 0.82$ & $0.8170 \pm 0.0020$ & $0.0588 \pm 0.0001$ & $10.02 \pm 0.29$ \\
+\midrule
+w/o Physical Gate & $50.61 \pm 3.32$ & $76.21 \pm 3.52$ & $0.6079 \pm 0.0323$ & $0.1437 \pm 0.0028$ & $17.28 \pm 1.09$ \\
+w/o MacroCal & $73.19 \pm 3.61$ & $83.35 \pm 1.65$ & $0.7787 \pm 0.0174$ & $0.0805 \pm 0.0055$ & $12.57 \pm 1.02$ \\
+w/o PeakFocal & $76.27 \pm 3.90$ & $74.44 \pm 4.55$ & $0.7511 \pm 0.0079$ & $0.0581 \pm 0.0016$ & $10.11 \pm 1.40$ \\
+Pure GRU (w/o GAT) & $74.55 \pm 2.61$ & $85.45 \pm 1.18$ & $0.7959 \pm 0.0110$ & $0.0812 \pm 0.0020$ & $12.51 \pm 0.72$ \\
+w/o Embedding & $77.79 \pm 1.68$ & $81.55 \pm 1.00$ & $0.7960 \pm 0.0056$ & $0.0792 \pm 0.0049$ & $10.81 \pm 0.46$ \\
+\midrule
+GCN+GRU & $72.80 \pm 2.08$ & $83.52 \pm 1.54$ & $0.7777 \pm 0.0125$ & $0.0780 \pm 0.0054$ & $12.50 \pm 0.74$ \\
+GraphSAGE+GRU & $75.58 \pm 2.75$ & $81.92 \pm 2.18$ & $0.7855 \pm 0.0074$ & $0.0823 \pm 0.0051$ & $11.59 \pm 1.01$ \\
+STGCN & $73.75 \pm 5.63$ & $85.23 \pm 2.35$ & $0.7887 \pm 0.0235$ & $0.0778 \pm 0.0053$ & $12.70 \pm 1.68$ \\
+\midrule
+\textbf{ST-GNN (Full)} & $70.26 \pm 4.55$ & $83.46 \pm 0.87$ & $0.7620 \pm 0.0272$ & $0.0835 \pm 0.0025$ & $13.04 \pm 1.05$ \\
+\bottomrule
+\end{tabular}
+\end{table*}

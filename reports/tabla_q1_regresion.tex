@@ -1,0 +1,29 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\caption{Multi-seed regression accuracy across classical/ML baselines, ablations, and ST-GNN architectures on the blind test set (2021--2024, 5 seeds, mean $\pm$ SD)}
+\label{tab:resultados_regresion}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.28\textwidth}ccccc}
+\toprule
+\textbf{Model / Variant} & \textbf{Params} & \textbf{$R^2$} & \textbf{MAE (cases)} & \textbf{RMSE (cases)} & \textbf{MAE$_{\text{outbreak}}$} \\
+\midrule
+Persistence (Naive) & 0 & $0.9844 \pm 0.0000$ & $7.64 \pm 0.00$ & $15.02 \pm 0.00$ & 12.37 \\
+Seasonal-AR(4) & 1,372 & $0.9748 \pm 0.0000$ & $8.13 \pm 0.00$ & $19.11 \pm 0.00$ & 16.05 \\
+Random Forest & Trees (150) & $0.9755 \pm 0.0009$ & $7.18 \pm 0.03$ & $18.83 \pm 0.33$ & 13.22 \\
+XGBoost & GBT (d=6) & $0.9540 \pm 0.0066$ & $7.56 \pm 0.10$ & $25.74 \pm 1.84$ & 14.44 \\
+\midrule
+w/o Physical Gate & 65,619 & $0.9699 \pm 0.0053$ & $7.73 \pm 0.26$ & $20.79 \pm 1.89$ & --- \\
+w/o MacroCal & 65,619 & $0.9709 \pm 0.0048$ & $7.72 \pm 0.25$ & $20.48 \pm 1.74$ & --- \\
+w/o PeakFocal & 65,619 & $0.9552 \pm 0.0061$ & $8.40 \pm 0.25$ & $25.42 \pm 1.69$ & --- \\
+Pure GRU (w/o GAT) & 61,139 & $0.9746 \pm 0.0081$ & $7.16 \pm 0.16$ & $18.97 \pm 2.99$ & 12.80 \\
+w/o Embedding & 60,243 & $0.9683 \pm 0.0126$ & $7.36 \pm 0.25$ & $21.06 \pm 4.02$ & --- \\
+\midrule
+GCN+GRU & 61,139 & $0.9678 \pm 0.0091$ & $7.87 \pm 0.41$ & $21.37 \pm 3.13$ & --- \\
+GraphSAGE+GRU & 73,427 & $0.9725 \pm 0.0051$ & $7.44 \pm 0.16$ & $19.86 \pm 1.89$ & --- \\
+STGCN & 65,235 & $0.9790 \pm 0.0031$ & $7.21 \pm 0.16$ & $17.38 \pm 1.32$ & --- \\
+\midrule
+\textbf{ST-GNN (Full)} & 65,619 & $0.9703 \pm 0.0055$ & $7.73 \pm 0.27$ & $20.64 \pm 1.95$ & 11.95 \\
+\bottomrule
+\end{tabular}
+\end{table*}
